@@ -14,6 +14,7 @@ Based on [Geoffrey Huntley's Ralph pattern](https://ghuntley.com/ralph/).
   - [Amp CLI](https://ampcode.com) (default)
   - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`npm install -g @anthropic-ai/claude-code`)
   - [OpenAI Codex CLI](https://github.com/openai/codex) (`npm install -g @openai/codex`)
+  - [GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli) (`npm install -g @github/copilot-cli`)
 - `jq` installed (`brew install jq` on macOS)
 - A git repository for your project
 
@@ -121,11 +122,14 @@ This creates `prd.json` with user stories structured for autonomous execution.
 
 # Using OpenAI Codex CLI
 ./scripts/ralph/ralph.sh --tool codex [max_iterations]
+
+# Using GitHub Copilot CLI
+./scripts/ralph/ralph.sh --tool copilot [max_iterations]
 ```
 
-Default is 10 iterations. Use `--tool amp`, `--tool claude`, or `--tool codex` to select your AI coding tool.
+Default is 10 iterations. Use `--tool amp`, `--tool claude`, `--tool codex`, or `--tool copilot` to select your AI coding tool.
 
-> **Codex requirement:** `AGENTS.md` must exist at your project root (not inside `scripts/ralph/`). Codex reads it automatically by walking up to the git root. Copy the template: `cp /path/to/ralph/AGENTS.md ./AGENTS.md`.
+> **Codex and Copilot requirement:** `AGENTS.md` must exist at your project root (not inside `scripts/ralph/`). Both tools read it automatically by walking up to the git root. Copy the template: `cp /path/to/ralph/AGENTS.md ./AGENTS.md`.
 
 Ralph will:
 1. Create a feature branch (from PRD `branchName`)
@@ -141,7 +145,7 @@ Ralph will:
 
 | File | Purpose |
 |------|---------|
-| `ralph.sh` | The bash loop that spawns fresh AI instances (supports `--tool amp`, `--tool claude`, or `--tool codex`) |
+| `ralph.sh` | The bash loop that spawns fresh AI instances (supports `--tool amp`, `--tool claude`, `--tool codex`, or `--tool copilot`) |
 | `prompt.md` | Prompt template for Amp |
 | `CLAUDE.md` | Prompt template for Claude Code |
 | `prd.json` | User stories with `passes` status (the task list) |

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ralph Wiggum - Long-running AI agent loop
-# Usage: ./ralph.sh [--tool amp|claude|codex] [max_iterations]
+# Usage: ./ralph.sh [--tool amp|claude|codex|copilot] [max_iterations]
 
 set -e
 
@@ -29,14 +29,14 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Validate tool choice
-if [[ "$TOOL" != "amp" && "$TOOL" != "claude" && "$TOOL" != "codex" ]]; then
-  echo "Error: Invalid tool '$TOOL'. Must be 'amp', 'claude', or 'codex'."
+if [[ "$TOOL" != "amp" && "$TOOL" != "claude" && "$TOOL" != "codex" && "$TOOL" != "copilot" ]]; then
+  echo "Error: Invalid tool '$TOOL'. Must be 'amp', 'claude', 'codex', or 'copilot'."
   exit 1
 fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Codex pre-flight: AGENTS.md must exist at the git root (Codex reads it automatically)
-if [[ "$TOOL" == "codex" ]]; then
+# Codex/Copilot pre-flight: AGENTS.md must exist at the git root (both tools read it automatically)
+if [[ "$TOOL" == "codex" || "$TOOL" == "copilot" ]]; then
   GIT_ROOT=$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo "$SCRIPT_DIR")
   AGENTS_FILE="$GIT_ROOT/AGENTS.md"
   if [[ ! -f "$AGENTS_FILE" ]]; then
@@ -104,12 +104,19 @@ for i in $(seq 1 $MAX_ITERATIONS); do
   elif [[ "$TOOL" == "claude" ]]; then
     # Claude Code: use --dangerously-skip-permissions for autonomous operation, --print for output
     OUTPUT=$(claude --dangerously-skip-permissions --print < "$SCRIPT_DIR/CLAUDE.md" 2>&1 | tee /dev/stderr) || true
-  else
+  elif [[ "$TOOL" == "codex" ]]; then
     # Codex: non-interactive exec subcommand; AGENTS.md at git root is read automatically
     OUTPUT=$(codex exec \
       --dangerously-bypass-approvals-and-sandbox \
       --sandbox workspace-write \
       "Follow the Ralph agent instructions to implement the next user story from prd.json" \
+      2>&1 | tee /dev/stderr) || true
+  else
+    # GitHub Copilot CLI: -p for non-interactive, --allow-all for autonomous, -s for clean stdout
+    OUTPUT=$(copilot \
+      -p "Follow the Ralph agent instructions to implement the next user story from prd.json" \
+      --allow-all \
+      --silent \
       2>&1 | tee /dev/stderr) || true
   fi
   

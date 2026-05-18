@@ -18,6 +18,7 @@ Take a PRD (markdown file or text) and convert it to `prd.json` in your ralph di
 > - Amp → `scripts/ralph/prompt.md`
 > - Claude Code → `scripts/ralph/CLAUDE.md`
 > - Codex CLI → `AGENTS.md` at **project root** (Codex reads it automatically)
+> - GitHub Copilot CLI → `AGENTS.md` at **project root** (Copilot reads it automatically)
 
 ---
 
