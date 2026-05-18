@@ -14,6 +14,11 @@ Converts existing PRDs to the prd.json format that Ralph uses for autonomous exe
 
 Take a PRD (markdown file or text) and convert it to `prd.json` in your ralph directory.
 
+> **Prompt templates by tool:**
+> - Amp → `scripts/ralph/prompt.md`
+> - Claude Code → `scripts/ralph/CLAUDE.md`
+> - Codex CLI → `AGENTS.md` at **project root** (Codex reads it automatically)
+
 ---
 
 ## Output Format

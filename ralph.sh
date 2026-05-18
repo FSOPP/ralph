@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ralph Wiggum - Long-running AI agent loop
-# Usage: ./ralph.sh [--tool amp|claude] [max_iterations]
+# Usage: ./ralph.sh [--tool amp|claude|codex] [max_iterations]
 
 set -e
 
@@ -29,11 +29,22 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Validate tool choice
-if [[ "$TOOL" != "amp" && "$TOOL" != "claude" ]]; then
-  echo "Error: Invalid tool '$TOOL'. Must be 'amp' or 'claude'."
+if [[ "$TOOL" != "amp" && "$TOOL" != "claude" && "$TOOL" != "codex" ]]; then
+  echo "Error: Invalid tool '$TOOL'. Must be 'amp', 'claude', or 'codex'."
   exit 1
 fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Codex pre-flight: AGENTS.md must exist at the git root (Codex reads it automatically)
+if [[ "$TOOL" == "codex" ]]; then
+  GIT_ROOT=$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo "$SCRIPT_DIR")
+  AGENTS_FILE="$GIT_ROOT/AGENTS.md"
+  if [[ ! -f "$AGENTS_FILE" ]]; then
+    echo "Error: AGENTS.md not found at $GIT_ROOT"
+    echo "Copy the template: cp /path/to/ralph/AGENTS.md $GIT_ROOT/AGENTS.md"
+    exit 1
+  fi
+fi
 PRD_FILE="$SCRIPT_DIR/prd.json"
 PROGRESS_FILE="$SCRIPT_DIR/progress.txt"
 ARCHIVE_DIR="$SCRIPT_DIR/archive"
@@ -90,9 +101,16 @@ for i in $(seq 1 $MAX_ITERATIONS); do
   # Run the selected tool with the ralph prompt
   if [[ "$TOOL" == "amp" ]]; then
     OUTPUT=$(cat "$SCRIPT_DIR/prompt.md" | amp --dangerously-allow-all 2>&1 | tee /dev/stderr) || true
-  else
+  elif [[ "$TOOL" == "claude" ]]; then
     # Claude Code: use --dangerously-skip-permissions for autonomous operation, --print for output
     OUTPUT=$(claude --dangerously-skip-permissions --print < "$SCRIPT_DIR/CLAUDE.md" 2>&1 | tee /dev/stderr) || true
+  else
+    # Codex: non-interactive exec subcommand; AGENTS.md at git root is read automatically
+    OUTPUT=$(codex exec \
+      --dangerously-bypass-approvals-and-sandbox \
+      --sandbox workspace-write \
+      "Follow the Ralph agent instructions to implement the next user story from prd.json" \
+      2>&1 | tee /dev/stderr) || true
   fi
   
   # Check for completion signal
