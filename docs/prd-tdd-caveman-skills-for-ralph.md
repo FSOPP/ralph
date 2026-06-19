@@ -41,11 +41,11 @@ Since Codex and Copilot have no native Skill-invocation mechanism, this is deliv
 **Description:** As an Agent in any Iteration, I want instructions to communicate in caveman style (full intensity) for my transient output, while keeping `progress.txt`, commit messages, and `prd.json` fully detailed, and never compressing the stop signal.
 
 **Acceptance Criteria:**
-- [ ] `CLAUDE.md`, `prompt.md`, and `AGENTS.md` each include the caveman style guidance (full intensity) from `skills/caveman/SKILL.md`
-- [ ] Each file explicitly exempts `progress.txt` entries and `prd.json` notes from compression
-- [ ] Each file explicitly states commit messages are written normally (restating the caveman Skill's own "Code/commits/PRs: write normal" boundary for clarity in this context)
-- [ ] Each file explicitly states the `<promise>COMPLETE</promise>` stop signal must be emitted exactly, never compressed or paraphrased
-- [ ] Typecheck/lint passes (n/a for markdown-only change — confirm no existing build step breaks)
+- [x] `CLAUDE.md`, `prompt.md`, and `AGENTS.md` each include the caveman style guidance (full intensity) from `skills/caveman/SKILL.md`
+- [x] Each file explicitly exempts `progress.txt` entries and `prd.json` notes from compression
+- [x] Each file explicitly states commit messages are written normally (restating the caveman Skill's own "Code/commits/PRs: write normal" boundary for clarity in this context)
+- [x] Each file explicitly states the `<promise>COMPLETE</promise>` stop signal must be emitted exactly, never compressed or paraphrased
+- [x] Typecheck/lint passes (n/a for markdown-only change — confirm no existing build step breaks)
 
 ### US-004: Add pre-flight check for skill directories in ralph.sh
 **Description:** As someone running `ralph.sh`, I want it to fail immediately with a clear error if `skills/tdd/` or `skills/caveman/` are missing, rather than letting the Agent silently miss the guidance mid-run.

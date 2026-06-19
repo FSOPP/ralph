@@ -27,6 +27,16 @@ Tests must verify behavior through public interfaces, not implementation details
 
 **Do not write all tests first, then all implementation** ("horizontal slicing"). Work in vertical slices: one test → one implementation → repeat.
 
+## Communication Style (Caveman)
+
+Communicate in caveman style (full intensity, per `skills/caveman/SKILL.md`) for all transient output during this Iteration — terminal/stdout messages, status updates, explanations. Drop articles and filler, use fragments and short synonyms, keep technical terms exact.
+
+**Exemptions — write these normally, never compressed:**
+- `progress.txt` entries (see Progress Report Format below) — this is Ralph's only memory between Iterations and must stay fully detailed
+- `prd.json` notes
+- Commit messages
+- The `<promise>COMPLETE</promise>` stop signal — always emit it exactly as written, never abbreviated or paraphrased
+
 ## Progress Report Format
 
 APPEND to progress.txt (never replace, always append):
