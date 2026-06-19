@@ -60,9 +60,9 @@ Since Codex and Copilot have no native Skill-invocation mechanism, this is deliv
 **Description:** As a user reading the README, I want to know that Ralph now always implements via TDD and communicates in caveman style, so I'm not surprised by the terse output or the test-first workflow.
 
 **Acceptance Criteria:**
-- [ ] README documents that every Iteration implements via TDD (red-green-refactor), regardless of `--tool`
-- [ ] README documents that every Iteration's terminal output is caveman-compressed (full intensity), and that `progress.txt`/commits/`prd.json` are unaffected
-- [ ] README's Key Files table or prerequisites section lists `skills/tdd/` and `skills/caveman/` as required directories, parallel to the existing `AGENTS.md` requirement callout
+- [x] README documents that every Iteration implements via TDD (red-green-refactor), regardless of `--tool`
+- [x] README documents that every Iteration's terminal output is caveman-compressed (full intensity), and that `progress.txt`/commits/`prd.json` are unaffected
+- [x] README's Key Files table or prerequisites section lists `skills/tdd/` and `skills/caveman/` as required directories, parallel to the existing `AGENTS.md` requirement callout
 
 ## Functional Requirements
 

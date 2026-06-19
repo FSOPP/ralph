@@ -131,6 +131,8 @@ Default is 10 iterations. Use `--tool amp`, `--tool claude`, `--tool codex`, or 
 
 > **Codex and Copilot requirement:** `AGENTS.md` must exist at your project root (not inside `scripts/ralph/`). Both tools read it automatically by walking up to the git root. Copy the template: `cp /path/to/ralph/AGENTS.md ./AGENTS.md`.
 
+> **TDD and caveman requirement:** `skills/tdd/SKILL.md` and `skills/caveman/SKILL.md` must exist alongside `ralph.sh`, for every `--tool`. `ralph.sh` checks for both before starting and exits with an error naming whichever is missing. Copy them: `cp -r /path/to/ralph/skills/tdd /path/to/ralph/skills/caveman ./scripts/ralph/skills/`.
+
 Ralph will:
 1. Create a feature branch (from PRD `branchName`)
 2. Pick the highest priority story where `passes: false`
@@ -153,6 +155,8 @@ Ralph will:
 | `progress.txt` | Append-only learnings for future iterations |
 | `skills/prd/` | Skill for generating PRDs (works with Amp and Claude Code) |
 | `skills/ralph/` | Skill for converting PRDs to JSON (works with Amp and Claude Code) |
+| `skills/tdd/` | TDD red-green-refactor workflow, inlined into prompt files; required by `ralph.sh`'s pre-flight check for every `--tool` |
+| `skills/caveman/` | Caveman communication style, inlined into prompt files; required by `ralph.sh`'s pre-flight check for every `--tool` |
 | `.claude-plugin/` | Plugin manifest for Claude Code marketplace discovery |
 | `flowchart/` | Interactive visualization of how Ralph works |
 
@@ -209,6 +213,14 @@ Ralph only works if there are feedback loops:
 - Typecheck catches type errors
 - Tests verify behavior
 - CI must stay green (broken code compounds across iterations)
+
+### Test-Driven Implementation (Always On)
+
+Every iteration implements its story via TDD red-green-refactor, regardless of `--tool`: write one failing test, write minimal code to pass it, repeat for each behavior, then refactor. This is inlined into `CLAUDE.md`, `prompt.md`, and `AGENTS.md` so it applies even to tools (Codex, Copilot) with no skill system of their own. See `skills/tdd/SKILL.md` for the full workflow.
+
+### Caveman Communication (Always On)
+
+Every iteration's terminal output is caveman-compressed (full intensity) — terse, no filler. This never affects `progress.txt` entries, commit messages, or `prd.json`, which stay fully detailed, and it never compresses the `<promise>COMPLETE</promise>` stop signal. See `skills/caveman/SKILL.md` for details.
 
 ### Browser Verification for UI Stories
 
