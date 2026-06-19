@@ -24,9 +24,9 @@ Since Codex and Copilot have no native Skill-invocation mechanism, this is deliv
 **Description:** As a developer cloning this repo, I want `skills/tdd/` and `skills/caveman/` to be tracked in git so that Ralph's TDD/caveman behavior works out of the box.
 
 **Acceptance Criteria:**
-- [ ] `skills/tdd/` (`SKILL.md` + `tests.md`, `mocking.md`, `deep-modules.md`, `interface-design.md`, `refactoring.md`) is committed
-- [ ] `skills/caveman/SKILL.md` is committed
-- [ ] `git status` shows neither directory as untracked
+- [x] `skills/tdd/` (`SKILL.md` + `tests.md`, `mocking.md`, `deep-modules.md`, `interface-design.md`, `refactoring.md`) is committed
+- [x] `skills/caveman/SKILL.md` is committed
+- [x] `git status` shows neither directory as untracked
 
 ### US-002: Inline TDD workflow into all three Prompt files
 **Description:** As an Agent running via any `--tool`, I want my Prompt file to instruct me to follow the TDD red-green-refactor workflow during the implementation phase, so that all code I write is test-first — including for Codex/Copilot, which have no Skill mechanism to fall back on.
