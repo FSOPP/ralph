@@ -45,6 +45,16 @@ if [[ "$TOOL" == "codex" || "$TOOL" == "copilot" ]]; then
     exit 1
   fi
 fi
+
+# Pre-flight: TDD and caveman skills must exist (all tools' prompt files reference them)
+for SKILL_FILE in "skills/tdd/SKILL.md" "skills/caveman/SKILL.md"; do
+  if [[ ! -f "$SCRIPT_DIR/$SKILL_FILE" ]]; then
+    echo "Error: $SKILL_FILE not found in $SCRIPT_DIR"
+    echo "Copy it from the ralph repo: cp -r /path/to/ralph/$(dirname "$SKILL_FILE") $SCRIPT_DIR/$(dirname "$SKILL_FILE")"
+    exit 1
+  fi
+done
+
 PRD_FILE="$SCRIPT_DIR/prd.json"
 PROGRESS_FILE="$SCRIPT_DIR/progress.txt"
 ARCHIVE_DIR="$SCRIPT_DIR/archive"

@@ -51,10 +51,10 @@ Since Codex and Copilot have no native Skill-invocation mechanism, this is deliv
 **Description:** As someone running `ralph.sh`, I want it to fail immediately with a clear error if `skills/tdd/` or `skills/caveman/` are missing, rather than letting the Agent silently miss the guidance mid-run.
 
 **Acceptance Criteria:**
-- [ ] `ralph.sh` checks for the existence of `skills/tdd/SKILL.md` and `skills/caveman/SKILL.md` before starting the Iteration loop, for all four `--tool` values
-- [ ] If either is missing, `ralph.sh` prints a clear error naming the missing path and exits non-zero before any Iteration runs
-- [ ] Existing behavior (the `AGENTS.md` pre-flight check for Codex/Copilot, archiving, branch tracking) is unchanged
-- [ ] `bash -n ralph.sh` passes (syntax check); manual run with each `--tool` value confirms the new check fires correctly when a directory is removed and passes when present
+- [x] `ralph.sh` checks for the existence of `skills/tdd/SKILL.md` and `skills/caveman/SKILL.md` before starting the Iteration loop, for all four `--tool` values
+- [x] If either is missing, `ralph.sh` prints a clear error naming the missing path and exits non-zero before any Iteration runs
+- [x] Existing behavior (the `AGENTS.md` pre-flight check for Codex/Copilot, archiving, branch tracking) is unchanged
+- [x] `bash -n ralph.sh` passes (syntax check); manual run with each `--tool` value confirms the new check fires correctly when a directory is removed and passes when present
 
 ### US-005: Update README to document always-on TDD + caveman behavior
 **Description:** As a user reading the README, I want to know that Ralph now always implements via TDD and communicates in caveman style, so I'm not surprised by the terse output or the test-first workflow.
