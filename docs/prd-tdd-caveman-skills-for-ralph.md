@@ -32,10 +32,10 @@ Since Codex and Copilot have no native Skill-invocation mechanism, this is deliv
 **Description:** As an Agent running via any `--tool`, I want my Prompt file to instruct me to follow the TDD red-green-refactor workflow during the implementation phase, so that all code I write is test-first — including for Codex/Copilot, which have no Skill mechanism to fall back on.
 
 **Acceptance Criteria:**
-- [ ] `CLAUDE.md`, `prompt.md`, and `AGENTS.md` each include the TDD workflow (Tracer Bullet → Incremental Loop → Checklist) from `skills/tdd/SKILL.md`, written inline
-- [ ] Each file references `skills/tdd/tests.md`, `mocking.md`, `deep-modules.md`, `interface-design.md`, and `refactoring.md` by relative path instead of duplicating their content
-- [ ] The TDD instruction is scoped to the implementation phase (step 5 of the existing task list), not the whole Iteration
-- [ ] Typecheck/lint passes (n/a for markdown-only change — confirm no existing build step breaks)
+- [x] `CLAUDE.md`, `prompt.md`, and `AGENTS.md` each include the TDD workflow (Tracer Bullet → Incremental Loop → Checklist) from `skills/tdd/SKILL.md`, written inline
+- [x] Each file references `skills/tdd/tests.md`, `mocking.md`, `deep-modules.md`, `interface-design.md`, and `refactoring.md` by relative path instead of duplicating their content
+- [x] The TDD instruction is scoped to the implementation phase (step 5 of the existing task list), not the whole Iteration
+- [x] Typecheck/lint passes (n/a for markdown-only change — confirm no existing build step breaks)
 
 ### US-003: Inline caveman communication style into all three Prompt files
 **Description:** As an Agent in any Iteration, I want instructions to communicate in caveman style (full intensity) for my transient output, while keeping `progress.txt`, commit messages, and `prd.json` fully detailed, and never compressing the stop signal.

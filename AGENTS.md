@@ -15,6 +15,18 @@ You are an autonomous coding agent working on a software project.
 9. Update the PRD to set `passes: true` for the completed story
 10. Append your progress to `progress.txt`
 
+## Implementation Phase (TDD)
+
+Step 5 ("Implement that single user story") must follow test-driven development:
+
+1. **Tracer Bullet**: Write ONE test for the first behavior → confirm it fails (RED) → write minimal code to pass (GREEN).
+2. **Incremental Loop**: For each remaining behavior, repeat RED → GREEN. One test at a time. Only enough code to pass the current test. Don't anticipate future tests.
+3. **Refactor**: Once all tests for this story pass, look for refactor candidates (extract duplication, deepen modules, apply SOLID where natural). Never refactor while RED.
+
+Tests must verify behavior through public interfaces, not implementation details — they should survive internal refactors. See `skills/tdd/tests.md` for good/bad test examples and `skills/tdd/mocking.md` for what to mock (system boundaries only — external APIs, time/randomness — never your own modules). For interface and module design guidance, see `skills/tdd/interface-design.md` and `skills/tdd/deep-modules.md`; for the refactor step, see `skills/tdd/refactoring.md`.
+
+**Do not write all tests first, then all implementation** ("horizontal slicing"). Work in vertical slices: one test → one implementation → repeat.
+
 ## Progress Report Format
 
 APPEND to progress.txt (never replace, always append):
